@@ -1,0 +1,46 @@
+@model List<RaceDayMVC.Models.EnrolmentItemViewModel>
+@{
+    ViewData["Title"] = "My Enrolled Events";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-1">My Enrolled Events</h2>
+        <p class="text-muted mb-0">Personal view of your race entries and colour-coded enrolment statuses</p>
+    </div>
+    <a asp-action="Index" class="btn btn-raceday">+ Browse More Events</a>
+</div>
+
+<div class="card card-sport p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Event Name</th>
+                    <th>Type &amp; Distance</th>
+                    <th>Event Date &amp; Location</th>
+                    <th>Selected Category</th>
+                    <th>Enrolled On</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var en in Model)
+                {
+                    bool isConfirmed = string.Equals(en.Status, "Confirmed", StringComparison.OrdinalIgnoreCase);
+                    <tr>
+                        <td class="fw-bold">@en.EventName</td>
+                        <td><span class="badge bg-primary">@en.EventTypeName</span> @en.Distance km</td>
+                        <td>@en.EventDate.ToString("dd MMM yyyy") — @en.Location</td>
+                        <td><span class="badge bg-info text-dark">@en.CategoryName</span></td>
+                        <td>@en.EnrolmentDate.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <span class="@(isConfirmed ? "status-confirmed" : "status-pending")">
+                                @(isConfirmed ? "● Confirmed" : "◐ Pending")
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,66 @@
+@model List<RaceDayMVC.Models.ResultItemViewModel>
+@{
+    ViewData["Title"] = "Results Entry";
+    var enrolments = ViewBag.Enrolments as List<RaceDayMVC.Models.EnrolmentItemViewModel> ?? new();
+}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card card-sport p-4">
+            <h4 class="fw-bold mb-2">Capture &amp; Publish Race Results</h4>
+            <p class="text-muted small mb-3">Record official finish times and finishing positions for enrolled participants.</p>
+            <form asp-action="CaptureResult" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Select Enrolled Participant</label>
+                    <select name="enrolmentId" class="form-select" required>
+                        @foreach (var en in enrolments)
+                        {
+                            <option value="@en.EnrolmentID">
+                                #@en.EnrolmentID — @en.ParticipantName (@en.EventName - @en.CategoryName)
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Recorded Finish Time (HH:MM:SS)</label>
+                    <input type="text" name="finishTime" class="form-control" value="02:14:35" placeholder="e.g. 02:14:35" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Finishing Position</label>
+                    <input type="number" name="finishingPosition" class="form-control" value="1" min="1" required />
+                </div>
+                <button type="submit" class="btn btn-raceday w-100">Publish Official Result</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card card-sport p-4">
+            <h4 class="fw-bold mb-3">Published Official Race Results</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Position</th>
+                            <th>Participant</th>
+                            <th>Event &amp; Category</th>
+                            <th>Finish Time</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            <tr>
+                                <td><span class="badge bg-warning text-dark fs-6">🏆 @r.FormattedPosition</span></td>
+                                <td class="fw-bold">@r.ParticipantName</td>
+                                <td>
+                                    <div class="fw-semibold">@r.EventName</div>
+                                    <div class="text-muted small">@r.CategoryName | @r.EventDate.ToString("dd MMM yyyy")</div>
+                                </td>
+                                <td class="fw-bold font-monospace text-primary">@r.FinishTime</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="RaceDayAPI.Tests/RaceDayAPI.Tests.csproj" />
+  <Project Path="RaceDayAPI/RaceDayAPI.csproj" />
+  <Project Path="RaceDayMVC/RaceDayMVC.csproj" />
+</Solution>

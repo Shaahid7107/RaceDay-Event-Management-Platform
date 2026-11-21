@@ -1,0 +1,73 @@
+@model List<RaceDayMVC.Models.EnrolmentItemViewModel>
+@{
+    ViewData["Title"] = "Participant Enrolments";
+    var events = ViewBag.Events as List<RaceDayMVC.Models.EventItemViewModel> ?? new();
+}
+<div class="card card-sport p-4 mb-4">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h3 class="fw-bold mb-1">Event Enrolments Management</h3>
+            <p class="text-muted small mb-0">View enrolled participants, selected categories, and colour-coded enrolment statuses</p>
+        </div>
+        <div class="col-md-6">
+            <form method="get" asp-action="Enrolments" class="d-flex gap-2 justify-content-md-end mt-3 mt-md-0">
+                <select name="eventId" class="form-select w-auto">
+                    <option value="">All Events</option>
+                    @foreach (var ev in events)
+                    {
+                        <option value="@ev.EventID" selected="@(ViewBag.SelectedEventId != null && (int)ViewBag.SelectedEventId == ev.EventID)">@ev.Name</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-primary">Filter</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="card card-sport p-4">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Enrolment #</th>
+                    <th>Participant</th>
+                    <th>Email</th>
+                    <th>Event</th>
+                    <th>Selected Category</th>
+                    <th>Date Enrolled</th>
+                    <th>Enrolment Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var en in Model)
+                {
+                    bool isConfirmed = string.Equals(en.Status, "Confirmed", StringComparison.OrdinalIgnoreCase);
+                    <tr>
+                        <td class="fw-bold">#@en.EnrolmentID</td>
+                        <td class="fw-semibold">@en.ParticipantName</td>
+                        <td class="text-muted small">@en.ParticipantEmail</td>
+                        <td>@en.EventName</td>
+                        <td><span class="badge bg-info text-dark">@en.CategoryName</span></td>
+                        <td>@en.EnrolmentDate.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <span class="@(isConfirmed ? "status-confirmed" : "status-pending")">
+                                @(isConfirmed ? "● Confirmed" : "◐ Pending")
+                            </span>
+                        </td>
+                        <td>
+                            <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                <input type="hidden" name="enrolmentId" value="@en.EnrolmentID" />
+                                <input type="hidden" name="eventId" value="@ViewBag.SelectedEventId" />
+                                <input type="hidden" name="status" value="@(isConfirmed ? "Pending" : "Confirmed")" />
+                                <button type="submit" class="btn btn-sm @(isConfirmed ? "btn-outline-warning" : "btn-outline-success")">
+                                    Set @(isConfirmed ? "Pending" : "Confirmed")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

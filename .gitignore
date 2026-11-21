@@ -1,0 +1,37 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+TestResults/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Secrets & Local Environment Files
+appsettings.Local.json
+appsettings.*.Local.json
+.env
+.env.*
+*.secrets.json
+*.pfx
+*.key
+
+## Local Uploaded Blobs / Temp Files
+RaceDayAPI/wwwroot/blobs/
+blobs/
+
+## OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

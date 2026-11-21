@@ -1,0 +1,36 @@
+@model RaceDayMVC.Models.UserProfileViewModel
+@{
+    ViewData["Title"] = "My Athlete Profile";
+}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card card-sport p-4">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <img src="@(string.IsNullOrEmpty(Model.ProfileImageUrl) ? "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" : Model.ProfileImageUrl)" class="rounded-circle border border-3 border-warning" style="width:90px;height:90px;object-fit:cover;" alt="Profile Picture" />
+                <div>
+                    <span class="badge bg-warning text-dark fw-bold">@Model.Role</span>
+                    <h3 class="fw-bold mb-0">@Model.FullName</h3>
+                    <p class="text-muted small mb-0">@Model.Email</p>
+                </div>
+            </div>
+
+            <form asp-action="Profile" method="post" enctype="multipart/form-data">
+                <input type="hidden" asp-for="UserID" />
+                <input type="hidden" asp-for="ProfileImageUrl" />
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input asp-for="FullName" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email Address</label>
+                    <input asp-for="Email" type="email" class="form-control" required />
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Upload Profile Picture (Stored via Part 2 API in Azure Blob Storage)</label>
+                    <input asp-for="ProfilePictureFile" type="file" accept="image/*" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-raceday w-100 py-2">Save Profile &amp; Upload Picture</button>
+            </form>
+        </div>
+    </div>
+</div>

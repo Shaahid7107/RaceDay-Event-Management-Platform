@@ -1,0 +1,86 @@
+:root {
+    --raceday-navy: #0f172a;
+    --raceday-blue: #1e3a8a;
+    --raceday-orange: #f97316;
+    --raceday-green: #16a34a;
+    --raceday-amber: #f59e0b;
+    --raceday-light: #f8fafc;
+}
+
+body {
+    background-color: var(--raceday-light);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: #1e293b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar-raceday {
+    background: linear-gradient(90deg, var(--raceday-navy) 0%, var(--raceday-blue) 100%);
+    border-bottom: 4px solid var(--raceday-orange);
+}
+
+.brand-accent {
+    color: var(--raceday-orange);
+    font-weight: 800;
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--raceday-navy) 0%, var(--raceday-blue) 100%);
+    color: #ffffff;
+    border-radius: 1rem;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    border-left: 6px solid var(--raceday-orange);
+}
+
+.card-sport {
+    border: none;
+    border-radius: 0.85rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.card-sport:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.btn-raceday {
+    background-color: var(--raceday-orange);
+    color: #ffffff;
+    font-weight: 600;
+    border: none;
+}
+
+.btn-raceday:hover {
+    background-color: #ea580c;
+    color: #ffffff;
+}
+
+.status-confirmed {
+    background-color: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.status-pending {
+    background-color: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    font-weight: 700;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+}
+
+.event-banner-img {
+    height: 190px;
+    width: 100%;
+    object-fit: cover;
+    background: linear-gradient(135deg, #1e293b, #334155);
+}

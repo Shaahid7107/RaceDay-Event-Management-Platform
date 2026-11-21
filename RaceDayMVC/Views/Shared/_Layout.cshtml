@@ -1,0 +1,134 @@
+@using Microsoft.AspNetCore.Http
+@{
+    var userId = Context.Session.GetInt32("UserID");
+    var userRole = Context.Session.GetString("UserRole");
+    var userName = Context.Session.GetString("UserName") ?? Context.Session.GetString("UserEmail") ?? "Athlete";
+    var userAvatar = Context.Session.GetString("ProfileImageUrl");
+    bool isLoggedIn = userId.HasValue && !string.IsNullOrEmpty(userRole);
+    bool isOrganiser = string.Equals(userRole, "Organiser", StringComparison.OrdinalIgnoreCase);
+    bool isParticipant = string.Equals(userRole, "Participant", StringComparison.OrdinalIgnoreCase);
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - RaceDay South Africa</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-raceday shadow-sm py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold fs-4 d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                    <span>🏃‍♂️</span>
+                    <span>RACE<span class="brand-accent">DAY</span> SA</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#racedayNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="racedayNav">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        @if (!isLoggedIn)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                        }
+                        else if (isOrganiser)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Organiser" asp-action="Dashboard">Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Organiser" asp-action="Events">Manage Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Organiser" asp-action="Categories">Categories</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Organiser" asp-action="Enrolments">Enrolments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Organiser" asp-action="Results">Results Entry</a>
+                            </li>
+                        }
+                        else if (isParticipant)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Participant" asp-action="Index">Upcoming Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Participant" asp-action="MyEnrolments">My Events</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Participant" asp-action="MyResults">My Results</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-white fw-semibold" asp-controller="Participant" asp-action="Profile">My Profile</a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ms-auto align-items-center gap-2">
+                        @if (isLoggedIn)
+                        {
+                            <li class="nav-item d-flex align-items-center text-white me-2">
+                                @if (!string.IsNullOrEmpty(userAvatar))
+                                {
+                                    <img src="@userAvatar" alt="Profile" class="rounded-circle me-2 border border-2 border-warning" style="width:34px;height:34px;object-fit:cover;" />
+                                }
+                                <span class="badge bg-warning text-dark me-2">@userRole</span>
+                                <span class="small fw-semibold">@userName</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-light" asp-controller="Account" asp-action="Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-outline-light px-3" asp-controller="Account" asp-action="Login">Login</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-sm btn-raceday px-3" asp-controller="Account" asp-action="Register">Register</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container my-4 flex-grow-1">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-sm border-0" role="alert">
+                <strong>Success:</strong> @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0" role="alert">
+                <strong>Notice:</strong> @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="bg-dark text-light py-3 mt-auto border-top border-secondary">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center small">
+            <span>&copy; 2026 <strong>RaceDay South Africa</strong> — Road Running, Walking &amp; Cycling Platform</span>
+            <span class="text-secondary">Powered by ASP.NET Core MVC, RESTful API, Azure Blob Storage &amp; Docker</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,38 @@
+@model List<RaceDayMVC.Models.ResultItemViewModel>
+@{
+    ViewData["Title"] = "My Race Results";
+}
+<div class="hero-banner mb-4">
+    <span class="badge bg-warning text-dark fw-bold mb-2">OFFICIAL TIMING &amp; RESULTS</span>
+    <h2 class="fw-bold mb-1">My Personal Race History &amp; Results</h2>
+    <p class="mb-0 text-light opacity-75">Official finish times and finishing positions across all completed events</p>
+</div>
+
+<div class="row g-4">
+    @foreach (var r in Model)
+    {
+        <div class="col-md-6">
+            <div class="card card-sport p-4 border-start border-5 border-warning">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div>
+                        <span class="badge bg-dark mb-1">@r.CategoryName</span>
+                        <h4 class="fw-bold mb-0">@r.EventName</h4>
+                        <p class="text-muted small mb-0">📅 @r.EventDate.ToString("dd MMMM yyyy")</p>
+                    </div>
+                    <span class="badge bg-warning text-dark fs-6 px-3 py-2">🏅 @r.FormattedPosition</span>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="text-muted small">OFFICIAL RECORDED FINISH TIME</div>
+                        <div class="fs-3 fw-bold font-monospace text-primary">@r.FinishTime</div>
+                    </div>
+                    <div class="text-end">
+                        <div class="text-muted small">FINISHING POSITION</div>
+                        <div class="fw-bold text-success">@r.FormattedPosition</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

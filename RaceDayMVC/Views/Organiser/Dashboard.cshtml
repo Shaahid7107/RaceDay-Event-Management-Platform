@@ -1,0 +1,81 @@
+@model List<RaceDayMVC.Models.EventItemViewModel>
+@{
+    ViewData["Title"] = "Organiser Dashboard";
+}
+<div class="hero-banner mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+        <div>
+            <span class="badge bg-warning text-dark fw-bold mb-2">ORGANISER PORTAL</span>
+            <h2 class="fw-bold mb-1">Event Organiser Dashboard</h2>
+            <p class="mb-0 text-light opacity-75">Summary of created events, total participant enrolments, and upcoming race dates</p>
+        </div>
+        <a asp-action="CreateEvent" class="btn btn-raceday btn-lg mt-3 mt-md-0">+ Create New Race Event</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card card-sport p-3 border-start border-4 border-primary">
+            <div class="text-muted small fw-semibold">TOTAL CREATED EVENTS</div>
+            <div class="fs-2 fw-bold text-primary">@ViewBag.TotalEvents</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-sport p-3 border-start border-4 border-success">
+            <div class="text-muted small fw-semibold">TOTAL PARTICIPANT ENROLMENTS</div>
+            <div class="fs-2 fw-bold text-success">@ViewBag.TotalEnrolments</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-sport p-3 border-start border-4 border-warning">
+            <div class="text-muted small fw-semibold">UPCOMING RACE DATES</div>
+            <div class="fs-2 fw-bold text-dark">@ViewBag.UpcomingCount</div>
+        </div>
+    </div>
+</div>
+
+<div class="card card-sport p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Events Summary &amp; Enrolment Counts</h5>
+        <a asp-action="Events" class="btn btn-sm btn-outline-primary">Manage All Events</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Banner</th>
+                    <th>Event Name</th>
+                    <th>Type &amp; Distance</th>
+                    <th>Upcoming Date</th>
+                    <th>Location</th>
+                    <th>Categories</th>
+                    <th>Total Enrolments</th>
+                    <th>Quick Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ev in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@(string.IsNullOrEmpty(ev.BannerImageUrl) ? "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=300&q=80" : ev.BannerImageUrl)" class="rounded" style="width:64px;height:42px;object-fit:cover;" alt="Banner" />
+                        </td>
+                        <td class="fw-bold">@ev.Name</td>
+                        <td><span class="badge bg-primary">@ev.EventTypeName</span> @ev.Distance km</td>
+                        <td>@ev.EventDate.ToString("dd MMM yyyy HH:mm")</td>
+                        <td>@ev.Location</td>
+                        <td><span class="badge bg-secondary">@ev.Categories.Count Categories</span></td>
+                        <td><span class="status-confirmed">@ev.TotalEnrolments Enrolled</span></td>
+                        <td>
+                            <div class="btn-group btn-group-sm">
+                                <a asp-action="EditEvent" asp-route-id="@ev.EventID" class="btn btn-outline-dark">Edit</a>
+                                <a asp-action="Categories" asp-route-eventId="@ev.EventID" class="btn btn-outline-primary">Categories</a>
+                                <a asp-action="Enrolments" asp-route-eventId="@ev.EventID" class="btn btn-outline-success">Enrolments</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+@model RaceDayMVC.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Register Account";
+}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6">
+        <div class="card card-sport p-4">
+            <div class="text-center mb-4">
+                <span class="badge bg-warning text-dark fw-bold px-3 py-1 mb-2">NEW ACCOUNT</span>
+                <h3 class="fw-bold">Join RaceDay South Africa</h3>
+                <p class="text-muted small">Choose your role to access dedicated tools</p>
+            </div>
+            <form asp-action="Register" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input asp-for="FullName" class="form-control" placeholder="e.g. Sipho Nkosi" />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="sipho@example.co.za" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Minimum 6 characters" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Account Role</label>
+                    <select asp-for="Role" class="form-select">
+                        <option value="Participant">Participant (Enter races, view enrolments &amp; track finish results)</option>
+                        <option value="Organiser">Organiser (Create events, upload banners, manage categories &amp; capture results)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-raceday w-100 py-2">Create Account</button>
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model List<RaceDayMVC.Models.EventItemViewModel>
+@{
+    ViewData["Title"] = "Category Management";
+}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card card-sport p-4">
+            <h4 class="fw-bold mb-2">Add Age or Distance Category</h4>
+            <p class="text-muted small mb-3">Define categories for each race event (e.g., Under 20, Senior, Veterans, 10km, 21km, 42.2km).</p>
+            <form asp-action="AddCategory" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Select Event</label>
+                    <select name="eventId" class="form-select" required>
+                        @foreach (var ev in Model)
+                        {
+                            <option value="@ev.EventID" selected="@(ViewBag.SelectedEventId != null && (int)ViewBag.SelectedEventId == ev.EventID)">
+                                @ev.Name (@ev.EventTypeName - @ev.Distance km)
+                            </option>
+                        }
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Category Name</label>
+                    <input type="text" name="categoryName" class="form-control" placeholder="e.g. Under 20 / Senior 21km" required />
+                </div>
+                <button type="submit" class="btn btn-raceday w-100">+ Add Category to Event</button>
+            </form>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card card-sport p-4">
+            <h4 class="fw-bold mb-3">Existing Event Categories</h4>
+            @foreach (var ev in Model)
+            {
+                <div class="border rounded p-3 mb-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h6 class="fw-bold mb-0">@ev.Name <span class="badge bg-primary ms-1">@ev.EventTypeName</span></h6>
+                        <span class="text-muted small">@ev.Location</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        @foreach (var c in ev.Categories)
+                        {
+                            <span class="badge bg-light text-dark border px-3 py-2">🏷️ @c.CategoryName (ID: @c.CategoryID)</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

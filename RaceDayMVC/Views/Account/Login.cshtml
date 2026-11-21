@@ -1,0 +1,36 @@
+@model RaceDayMVC.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+<div class="row justify-content-center mt-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="card card-sport p-4">
+            <div class="text-center mb-4">
+                <span class="badge bg-warning text-dark fw-bold px-3 py-1 mb-2">SESSION AUTHENTICATION</span>
+                <h3 class="fw-bold">Sign In to RaceDay SA</h3>
+                <p class="text-muted small">Access your Organiser or Participant portal</p>
+            </div>
+            <form asp-action="Login" method="post">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email Address</label>
+                    <input asp-for="Email" class="form-control" placeholder="stacey@raceday.com or alice@gmail.com" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input asp-for="Password" type="password" class="form-control" placeholder="Password123" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn btn-raceday w-100 py-2 mb-3">Sign In</button>
+            </form>
+            <div class="bg-light rounded p-3 small border">
+                <div class="fw-bold mb-1">Quick Seeded Credentials:</div>
+                <div><strong>Organiser:</strong> <code>stacey@raceday.com</code> | <code>Password123</code></div>
+                <div><strong>Participant:</strong> <code>alice@gmail.com</code> | <code>Password123</code></div>
+            </div>
+            <div class="text-center mt-3 small">
+                New to RaceDay? <a asp-action="Register" class="fw-bold text-decoration-none">Create an account</a>
+            </div>
+        </div>
+    </div>
+</div>

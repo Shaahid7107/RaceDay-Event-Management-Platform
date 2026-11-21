@@ -139,16 +139,20 @@ Covers 13 xUnit test cases across authentication, role-based access rejection, e
 
 ## Application Screenshots
 
-<!-- Drag and drop your screenshots in GitHub's README editor below -->
+
 ### Login & Role Authentication
-_Add screenshot here_
+<img width="1532" height="940" alt="Screenshot 2026-11-18 180512" src="https://github.com/user-attachments/assets/53952c2c-06d9-4198-bd4c-710f5b9db1f3" />
+
 
 ### Event Organiser Dashboard
-_Add screenshot here_
+<img width="1535" height="938" alt="Screenshot 2026-11-18 180533" src="https://github.com/user-attachments/assets/11fb32ce-ceeb-470b-82a8-ee76e83a6f31" />
+
 
 ### Participant Upcoming Events Portal
-_Add screenshot here_
+<img width="1535" height="942" alt="Screenshot 2026-11-18 180658" src="https://github.com/user-attachments/assets/5b424ec7-0237-4f73-927c-3d20b9f7ad2a" />
+
 
 ### Participant Enrolled Events & Status Tracking
-_Add screenshot here_
+<img width="1535" height="929" alt="Screenshot 2026-11-18 180750" src="https://github.com/user-attachments/assets/6b8ce534-ad72-468d-9f96-bb6aa8be419c" />
+
 
